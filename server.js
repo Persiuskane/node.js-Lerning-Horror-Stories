@@ -1,18 +1,17 @@
-const express = require('express');
-const path = require('path');
+import http from "node:http";
+import { serveStatic } from "./Utility/serveStatic.js";
 
-const app = express();
-const PORT = process.env.PORT || 3000;
+// Get the Module's Directory
+const __dirName = import.meta.dirname;
+const port = 3006;
 
-// Serve static files from /public
-app.use(express.static(path.join(__dirname, 'public')));
-
-// All routes serve index.html (SPA routing handled client-side via hash)
-app.get('*', (req, res) => {
-  res.sendFile(path.join(__dirname, 'public', 'index.html'));
+const server = http.createServer((req, res) => {
+  serveStatic(__dirName);
+  const string = "<html><h1>The Server Is Working</h1></html>";
+  res.setHeader("content-type", "text/html");
+  res.statusCode = 200;
+  res.write(string);
+  res.end();
 });
 
-app.listen(PORT, () => {
-  console.log(`\n🕯️  Shadow Confessions is running`);
-  console.log(`   http://localhost:${PORT}\n`);
-});
+server.listen(port, () => console.log(`server is started in Port:${port}`));
