@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shadow Confessions · 幽灵告白</title>
+  <meta name="description" content="A sacred archive of horror encounters. Share the darkness that followed you home.">
+  <link rel="stylesheet" href="/css/styles.css" />
+  <!-- Favicon via emoji -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕯️</text></svg>">
+</head>
+<body>
+
+  <!-- ======================== LOADING SCREEN ======================== -->
+  <div id="loading-screen" class="loading-screen">
+    <div class="loading-skull">💀</div>
+    <div class="loading-text">正在召唤 · SUMMONING</div>
+  </div>
+
+  <!-- ======================== BACKGROUND ======================== -->
+  <div class="bg-layer bg-base"></div>
+  <div class="bg-layer bg-texture"></div>
+  <div class="bg-layer bg-particles" id="particles"></div>
+  <div class="lantern-glow lantern-left"></div>
+  <div class="lantern-glow lantern-right"></div>
+
+  <!-- ======================== NAVIGATION ======================== -->
+  <nav>
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" data-page="home" onclick="navigate('home');return false;">
+        <span>Shadow Confessions</span>
+        <span class="logo-cn">幽灵告白</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#" data-page="home">Home</a></li>
+        <li><a href="#encounters" data-page="encounters">Encounters</a></li>
+        <li><a href="#submit" data-page="submit">Submit</a></li>
+      </ul>
+      <div class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ====================== PAGE: HOME ======================== -->
+  <div id="page-home" class="page active">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero-bg-pattern"></div>
+      <div class="hero-eyebrow">古老之地的恐怖 · The Horror of Ancient Lands</div>
+      <h1 class="hero-title">
+        Shadow
+        <span class="blood-word">Confessions</span>
+      </h1>
+      <div class="hero-subtitle-cn">幽 · 灵 · 告 · 白</div>
+
+      <div class="sep">
+        <div class="sep-line"></div>
+        <span class="sep-symbol">☽ ✦ ☾</span>
+        <div class="sep-line"></div>
+      </div>
+
+      <p class="hero-desc">
+        A hallowed archive of terror. Share the darkness that followed you home, 
+        the things seen in mirrors, and the voices that call your name in the deep of night.
+      </p>
+
+      <div class="hero-actions">
+        <button class="btn btn-primary" data-navigate="encounters">
+          🕯️ Browse Encounters
+        </button>
+        <button class="btn btn-secondary" data-navigate="submit">
+          ✍️ Submit Your Story
+        </button>
+      </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <div class="stats-bar">
+      <div class="stats-inner">
+        <div class="stat-item">
+          <span class="stat-num" id="stat-count">0</span>
+          <span class="stat-label">恐怖遭遇 · Encounters</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num" id="stat-locations">0</span>
+          <span class="stat-label">鬼地 · Haunted Regions</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">∞</span>
+          <span class="stat-label">黑暗深度 · Depths of Darkness</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features -->
+    <section class="features">
+      <div class="features-inner">
+        <div class="section-header">
+          <span class="section-eyebrow">What Awaits</span>
+          <h2 class="section-title">Enter the Archive
+            <span class="section-title-cn">进入黑暗档案馆</span>
+          </h2>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card corner-box" onclick="navigate('encounters')" role="button" tabindex="0">
+            <div class="corner-br"></div><div class="corner-bl"></div>
+            <div class="feature-icon">📜</div>
+            <div class="feature-title">The Archive</div>
+            <p class="feature-text">
+              Browse hundreds of documented encounters spanning the fog-drenched moors of England 
+              to the spirit-haunted valleys of rural China. Filter by location, date, and keyword.
+            </p>
+            <div class="feature-cn">档案</div>
+          </div>
+
+          <div class="feature-card corner-box" onclick="navigate('submit')" role="button" tabindex="0">
+            <div class="corner-br"></div><div class="corner-bl"></div>
+            <div class="feature-icon">🩸</div>
+            <div class="feature-title">Confess Your Fear</div>
+            <p class="feature-text">
+              Something visited you in the darkness. Something followed you home. 
+              The only way to loosen its grip is to give it a name — and write it down.
+            </p>
+            <div class="feature-cn">告白</div>
+          </div>
+
+          <div class="feature-card corner-box" role="button" tabindex="0">
+            <div class="corner-br"></div><div class="corner-bl"></div>
+            <div class="feature-icon">🌒</div>
+            <div class="feature-title">East Meets West</div>
+            <p class="feature-text">
+              Horror wears many faces: the pale-faced jiangshi of Jiangnan, the vengeful 
+              revenant of Victorian England. This archive honours them all without distinction.
+            </p>
+            <div class="feature-cn">东西</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest encounters preview -->
+    <section class="features" style="padding-top:0">
+      <div class="features-inner">
+        <div class="section-header">
+          <span class="section-eyebrow">Recently Documented</span>
+          <h2 class="section-title">Fresh Horrors
+            <span class="section-title-cn">最新恐怖事件</span>
+          </h2>
+        </div>
+
+        <div class="encounters-grid" id="home-recent-grid" style="margin-bottom:2rem"></div>
+
+        <div style="text-align:center">
+          <button class="btn btn-primary" data-navigate="encounters">View All Encounters →</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-inner">
+        <div class="footer-logo">Shadow Confessions</div>
+        <div class="footer-cn">幽灵告白 · 恐怖档案馆</div>
+        <div class="footer-links">
+          <a href="#" data-page="home" onclick="navigate('home');return false;">Home</a>
+          <a href="#encounters" data-page="encounters" onclick="navigate('encounters');return false;">Encounters</a>
+          <a href="#submit" data-page="submit" onclick="navigate('submit');return false;">Submit</a>
+        </div>
+        <p class="footer-copy">The darkness remembers everything you've seen. &copy; <span id="footer-year"></span></p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =================== PAGE: ENCOUNTERS ==================== -->
+  <div id="page-encounters" class="page">
+    <div class="encounters-page">
+      <div class="encounters-inner">
+
+        <div class="section-header">
+          <span class="section-eyebrow">The Archive</span>
+          <h1 class="section-title">Horror Encounters
+            <span class="section-title-cn">恐怖遭遇档案</span>
+          </h1>
+        </div>
+
+        <!-- Filter bar -->
+        <div class="filter-bar">
+          <div class="filter-group" style="flex:2; min-width:220px;">
+            <label class="filter-label" for="filter-search">Search</label>
+            <input class="filter-input" id="filter-search" type="text" placeholder="Search titles, details, names…" autocomplete="off" />
+          </div>
+          <div class="filter-group">
+            <label class="filter-label" for="filter-location">Region</label>
+            <select class="filter-select" id="filter-location">
+              <option value="">All Regions</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label class="filter-label" for="filter-sort">Sort By</label>
+            <select class="filter-select" id="filter-sort">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="alpha">Alphabetical</option>
+            </select>
+          </div>
+          <div style="display:flex; align-items:flex-end; padding-bottom:2px;">
+            <button class="btn btn-ghost" id="filter-reset">Reset</button>
+          </div>
+        </div>
+
+        <!-- Count -->
+        <div style="margin-bottom:1.5rem; font-family:var(--font-display); font-size:0.6rem; letter-spacing:3px; color:var(--gold-dim); opacity:0.7;">
+          <span id="encounter-count"></span>
+        </div>
+
+        <!-- Grid -->
+        <div class="encounters-grid" id="encounters-grid"></div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PAGE: SUBMIT ====================== -->
+  <div id="page-submit" class="page">
+    <div class="submit-page">
+      <div class="submit-inner">
+
+        <div class="section-header">
+          <span class="section-eyebrow">Confess</span>
+          <h1 class="section-title">Submit Your Encounter
+            <span class="section-title-cn">提交你的恐怖遭遇</span>
+          </h1>
+        </div>
+
+        <div class="form-wrap corner-box">
+          <div class="corner-br"></div><div class="corner-bl"></div>
+
+          <!-- SUCCESS STATE -->
+          <div id="submit-success" class="submit-success">
+            <span class="success-icon">🕯️</span>
+            <h2 class="success-title">It Has Been Recorded</h2>
+            <div class="success-cn">已记录在案</div>
+            <p class="success-msg">
+              Your encounter has been inscribed into the archive. The darkness 
+              acknowledges your testimony.
+            </p>
+            <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+              <button class="btn btn-secondary" id="submit-another">Submit Another</button>
+              <button class="btn btn-primary" id="view-encounters-btn">View Archive</button>
+            </div>
+          </div>
+
+          <!-- FORM -->
+          <div id="form-wrap-content" class="form-wrap-content">
+            <p style="font-style:italic; color:var(--parchment-dark); opacity:0.7; margin-bottom:2rem; font-size:0.95rem; border-left:2px solid var(--blood); padding-left:1rem;">
+              The archive accepts all documented encounters — whether you believe them or not. 
+              Speak the truth of what you experienced.
+            </p>
+
+            <form id="submit-form" novalidate>
+
+              <!-- Title -->
+              <div class="form-group">
+                <label class="form-label" for="f-title">
+                  Encounter Title <span class="label-cn">标题</span>
+                  <span class="required">*</span>
+                </label>
+                <input class="form-input" id="f-title" type="text"
+                  placeholder="Give your encounter a name…" maxlength="120" autocomplete="off" />
+                <div class="form-error" id="e-title"></div>
+              </div>
+
+              <!-- Date + Location -->
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="f-date">
+                    Date of Encounter <span class="label-cn">日期</span>
+                    <span class="required">*</span>
+                  </label>
+                  <input class="form-input" id="f-date" type="date" />
+                  <div class="form-error" id="e-date"></div>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="f-location">
+                    Location <span class="label-cn">地点</span>
+                    <span class="required">*</span>
+                  </label>
+                  <input class="form-input" id="f-location" type="text"
+                    placeholder="City, Country…" maxlength="100" autocomplete="off" />
+                  <div class="form-error" id="e-location"></div>
+                </div>
+              </div>
+
+              <!-- Details -->
+              <div class="form-group">
+                <label class="form-label" for="f-details">
+                  Your Account <span class="label-cn">详情</span>
+                  <span class="required">*</span>
+                </label>
+                <textarea class="form-textarea" id="f-details"
+                  placeholder="Describe exactly what happened, in as much detail as you can bear to recall…"
+                  maxlength="2000"></textarea>
+                <div class="char-counter" id="char-count">0 / 2000</div>
+                <div class="form-hint">Minimum 30 characters. Be specific — vague encounters are harder to verify.</div>
+                <div class="form-error" id="e-details"></div>
+              </div>
+
+              <!-- Name -->
+              <div class="form-group">
+                <label class="form-label" for="f-name">
+                  Your Name <span class="label-cn">姓名</span>
+                  <span class="required">*</span>
+                </label>
+                <input class="form-input" id="f-name" type="text"
+                  placeholder="How you wish to be known in the archive…" maxlength="60" autocomplete="off" />
+                <div class="form-hint">A pseudonym is acceptable. Your name will appear publicly with your encounter.</div>
+                <div class="form-error" id="e-name"></div>
+              </div>
+
+              <div class="sep">
+                <div class="sep-line"></div>
+                <span class="sep-symbol">✦</span>
+                <div class="sep-line"></div>
+              </div>
+
+              <div style="display:flex; justify-content:flex-end; gap:1rem; flex-wrap:wrap; align-items:center;">
+                <span style="font-size:0.75rem; color:var(--parchment-dark); opacity:0.4; font-style:italic;">
+                  <span style="color:var(--blood-bright)">*</span> Required fields
+                </span>
+                <button class="btn btn-primary" type="submit">
+                  🩸 Record My Encounter
+                </button>
+              </div>
+
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================== PAGE: 404 ======================= -->
+  <div id="page-404" class="page">
+    <div class="page-404">
+      <div class="error-num">404</div>
+      <div class="page-404-content">
+        <span class="ghost-cn">幽</span>
+        <h1>Lost in the Dark</h1>
+        <div class="subtitle-cn">迷失在黑暗中</div>
+        <p>
+          The page you seek has been swallowed by the shadows. Perhaps it never 
+          existed. Perhaps it did, and something took it.
+        </p>
+        <button class="btn btn-primary" data-navigate="home">← Return to the Light</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================== MODAL ========================== -->
+  <div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true">
+    <div class="modal corner-box">
+      <div class="corner-br"></div><div class="corner-bl"></div>
+      <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title"></h2>
+        <div class="modal-meta">
+          <div class="modal-meta-item">
+            <span class="icon">📅</span>
+            <span id="modal-date"></span>
+          </div>
+          <div class="modal-meta-item">
+            <span class="icon">📍</span>
+            <span id="modal-location"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <p id="modal-details"></p>
+      </div>
+
+      <div class="modal-footer">
+        <div>
+          <span class="modal-submitter-label">Witness</span>
+          <span class="modal-submitter-name" id="modal-submitter"></span>
+        </div>
+        <button class="btn btn-ghost" onclick="closeModal()">Close ✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================== TOAST ========================= -->
+  <div id="toast" class="toast"></div>
+
+  <script src="/js/app.js"></script>
+  <script>
+    // Set footer year
+    document.getElementById('footer-year').textContent = new Date().getFullYear();
+
+    // Render home recent grid (3 most recent)
+    function renderHomeRecent() {
+      const enc = loadEncounters().slice(0, 3);
+      const grid = document.getElementById('home-recent-grid');
+      if (!grid) return;
+      grid.innerHTML = enc.map((e, i) => `
+        <div class="encounter-card corner-box"
+             style="animation-delay:${i * 0.1}s"
+             onclick="openModal(${e.id})" role="button" tabindex="0"
+             onkeypress="if(event.key==='Enter')openModal(${e.id})">
+          <div class="corner-br"></div><div class="corner-bl"></div>
+          <div class="card-cn-watermark">恐怖</div>
+          <div class="card-header">
+            <h3 class="card-title">${escapeHtml(e.title)}</h3>
+            <div class="card-meta">
+              <span><span class="meta-icon">📅</span>${formatDate(e.date)}</span>
+              <span><span class="meta-icon">📍</span>${escapeHtml(e.location)}</span>
+            </div>
+          </div>
+          <div class="card-body"><p class="card-excerpt">${escapeHtml(e.details)}</p></div>
+          <div class="card-footer">
+            <span class="card-submitter">— ${escapeHtml(e.submitter)}</span>
+            <button class="btn btn-ghost">Read →</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Patch navigate to also update home grid
+    const _origNavigate = navigate;
+    function navigate(target, push) {
+      _origNavigate(target, push);
+      if (target === 'home') renderHomeRecent();
+    }
+
+    renderHomeRecent();
+  </script>
+
+</body>
+</html>
