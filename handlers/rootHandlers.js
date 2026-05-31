@@ -1,3 +1,4 @@
+import { sightingEvent } from "../events/sightinfEvents.js";
 import { addNewSightings } from "../Utility/addNewSightings.js";
 import { getData } from "../Utility/getData.js";
 import { pharseJsnonBody } from "../Utility/pharseJasonBody.js";
@@ -38,6 +39,7 @@ export async function handlePost(req, res, urlObj) {
   try {
     addNewSightings(pharsedBody);
     sendResponce(res, JSON.stringify(pharsedBody), 201, "application/json");
+    sightingEvent.emit("new-sighting", pharsedBody);
   } catch (error) {
     sendResponce(
       res,
