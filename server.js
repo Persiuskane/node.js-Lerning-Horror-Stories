@@ -5,12 +5,9 @@ import { serveStatic } from "./Utility/serveStatic.js";
 const __dirName = import.meta.dirname;
 const port = 3006;
 
-const server = http.createServer((req, res) => {
-  serveStatic(__dirName);
-  const string = "<html><h1>The Server Is Working</h1></html>";
-  res.setHeader("content-type", "text/html");
-  res.statusCode = 200;
-  res.write(string);
+const server = http.createServer(async (req, res) => {
+  await serveStatic(res, req, __dirName);
+
   res.end();
 });
 

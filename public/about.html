@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About — Haunted Whispers</title>
+    <meta
+      name="description"
+      content="The story behind the Haunted Whispers archive. Why we collect, who we are, and what we believe."
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .about-layout {
+        padding: 2rem 0 6rem;
+      }
+
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4rem;
+        align-items: start;
+        margin-bottom: 5rem;
+      }
+      @media (max-width: 768px) {
+        .about-grid {
+          grid-template-columns: 1fr;
+          gap: 2.5rem;
+        }
+      }
+
+      .about-text h2 {
+        font-family: "Cinzel Decorative", serif;
+        font-size: 1.5rem;
+        margin-bottom: 1.2rem;
+        color: var(--parchment);
+      }
+      .about-text p {
+        color: rgba(232, 217, 184, 0.72);
+        font-size: 1rem;
+        line-height: 1.85;
+      }
+
+      /* Stats */
+      .about-stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1px;
+        background: rgba(139, 26, 26, 0.2);
+        border: 1px solid rgba(139, 26, 26, 0.2);
+        border-radius: 4px;
+        overflow: hidden;
+      }
+      .about-stat {
+        background: rgba(14, 6, 6, 0.9);
+        padding: 1.8rem;
+        text-align: center;
+      }
+      .about-stat-num {
+        font-family: "Cinzel", serif;
+        font-size: 2.5rem;
+        color: var(--red-bright);
+        display: block;
+        line-height: 1;
+        margin-bottom: 0.4rem;
+      }
+      .about-stat-label {
+        font-family: "Cinzel", serif;
+        font-size: 0.65rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: rgba(232, 217, 184, 0.35);
+      }
+
+      /* Mission */
+      .mission-card {
+        background: rgba(14, 6, 6, 0.8);
+        border: 1px solid rgba(139, 26, 26, 0.25);
+        border-radius: 4px;
+        padding: 3rem;
+        margin-bottom: 4rem;
+        position: relative;
+        overflow: hidden;
+      }
+      .mission-card::before {
+        content: "信";
+        position: absolute;
+        right: 2rem;
+        top: 50%;
+        transform: translateY(-50%);
+        font-family: "Noto Serif SC", serif;
+        font-size: 10rem;
+        color: rgba(139, 26, 26, 0.04);
+        pointer-events: none;
+        user-select: none;
+        line-height: 1;
+      }
+      .mission-card h2 {
+        font-family: "Cinzel Decorative", serif;
+        font-size: 1.3rem;
+        margin-bottom: 1.2rem;
+      }
+      .mission-card p {
+        color: rgba(232, 217, 184, 0.7);
+        max-width: 640px;
+        line-height: 1.85;
+      }
+
+      /* Guidelines */
+      .guidelines-section {
+        margin-bottom: 5rem;
+      }
+      .guidelines-section h2 {
+        font-family: "Cinzel Decorative", serif;
+        font-size: 1.3rem;
+        margin-bottom: 2rem;
+      }
+      .guideline-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 1.2rem;
+      }
+      .guideline-item {
+        display: flex;
+        gap: 1.2rem;
+        align-items: flex-start;
+        background: rgba(14, 6, 6, 0.6);
+        border: 1px solid rgba(139, 26, 26, 0.15);
+        border-radius: 4px;
+        padding: 1.2rem 1.4rem;
+        transition: border-color 0.3s;
+      }
+      .guideline-item:hover {
+        border-color: rgba(139, 26, 26, 0.4);
+      }
+      .guideline-num {
+        font-family: "Noto Serif SC", serif;
+        font-size: 1.5rem;
+        color: var(--red);
+        flex-shrink: 0;
+        line-height: 1;
+        margin-top: 2px;
+      }
+      .guideline-item h3 {
+        font-family: "Cinzel", serif;
+        font-size: 0.8rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 0.3rem;
+        color: var(--parchment);
+      }
+      .guideline-item p {
+        font-size: 0.9rem;
+        color: rgba(232, 217, 184, 0.55);
+        line-height: 1.6;
+        margin: 0;
+      }
+
+      /* Tradition section */
+      .tradition-section {
+        border-top: 1px solid rgba(139, 26, 26, 0.2);
+        padding-top: 4rem;
+        margin-bottom: 5rem;
+      }
+      .tradition-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1.5rem;
+        margin-top: 2rem;
+      }
+      .tradition-card {
+        background: rgba(14, 6, 6, 0.7);
+        border: 1px solid rgba(139, 26, 26, 0.18);
+        border-radius: 4px;
+        padding: 1.8rem;
+      }
+      .tradition-glyph {
+        font-family: "Noto Serif SC", serif;
+        font-size: 2rem;
+        color: var(--red);
+        display: block;
+        margin-bottom: 0.8rem;
+      }
+      .tradition-card h3 {
+        font-family: "Cinzel", serif;
+        font-size: 0.82rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 0.5rem;
+      }
+      .tradition-card p {
+        font-size: 0.88rem;
+        color: rgba(232, 217, 184, 0.5);
+        line-height: 1.7;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body data-page="about">
+    <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+    <div class="cursor-glow" aria-hidden="true"></div>
+
+    <!-- NAV -->
+    <nav class="site-nav" role="navigation" aria-label="Main navigation">
+      <div class="nav-inner">
+        <a
+          href="index.html"
+          class="nav-brand"
+          aria-label="Haunted Whispers home"
+        >
+          <span class="nav-brand-zh">鬼語</span>
+          <div class="nav-divider" aria-hidden="true"></div>
+          <span class="nav-brand-en">Haunted Whispers</span>
+        </a>
+        <ul class="nav-links" id="nav-links" role="list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="encounters.html" class="nav-link">Encounters</a></li>
+          <li><a href="submit.html" class="nav-link">Submit</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+        </ul>
+        <a href="submit.html" class="btn nav-cta">Share Your Story</a>
+        <button
+          class="nav-toggle"
+          aria-controls="nav-links"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <main>
+      <header class="page-hero">
+        <div class="page-wrap">
+          <span class="page-hero-zh">關於我們</span>
+          <h1 class="page-hero-title">About the Archive</h1>
+          <p class="page-hero-subtitle">
+            Why we collect. What we believe. Who keeps the records.
+          </p>
+        </div>
+      </header>
+
+      <div class="page-wrap about-layout">
+        <!-- MISSION -->
+        <div class="mission-card" data-reveal>
+          <h2>Why We Exist</h2>
+          <p>
+            Haunted Whispers began with a simple conviction: that unexplained
+            encounters are real, personal, and deserving of preservation. Too
+            many accounts are dismissed, forgotten, or buried in fear. This
+            archive changes that. Every testimony here is recorded, searchable,
+            and treated with the same weight as any other historical document.
+          </p>
+          <p style="margin-top: 1rem">
+            We do not investigate. We do not verify. We bear witness.
+          </p>
+        </div>
+
+        <!-- STATS + TEXT -->
+        <div class="about-grid" data-reveal>
+          <div class="about-text">
+            <h2>The Archive Keepers</h2>
+            <p>
+              Haunted Whispers is maintained by a small collective of archivists
+              drawn together by shared encounters they could never explain. Our
+              interest is not sensationalism but documentation — the same
+              impulse that drove scribes of the Tang dynasty to record
+              encounters with fox spirits and hungry ghosts in the
+              <em>Taiping Guangji</em>.
+            </p>
+            <p>
+              We believe that horror, when it arrives in the real world,
+              deserves the same careful attention as any other form of human
+              experience. Perhaps more.
+            </p>
+          </div>
+
+          <div class="about-stats" role="list" aria-label="Archive statistics">
+            <div class="about-stat" role="listitem">
+              <span class="about-stat-num" data-target="847">0</span>
+              <span class="about-stat-label">Encounters Archived</span>
+            </div>
+            <div class="about-stat" role="listitem">
+              <span class="about-stat-num" data-target="63">0</span>
+              <span class="about-stat-label">Countries Represented</span>
+            </div>
+            <div class="about-stat" role="listitem">
+              <span class="about-stat-num" data-target="2019">0</span>
+              <span class="about-stat-label">Year Founded</span>
+            </div>
+            <div class="about-stat" role="listitem">
+              <span class="about-stat-num" data-target="5">0</span>
+              <span class="about-stat-label">Archive Keepers</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- GUIDELINES -->
+        <section
+          class="guidelines-section"
+          aria-labelledby="guidelines-heading"
+        >
+          <div class="section-divider" aria-hidden="true"><span>規</span></div>
+          <h2 id="guidelines-heading" data-reveal>Submission Guidelines</h2>
+          <ul class="guideline-list" role="list">
+            <li class="guideline-item" data-reveal>
+              <span class="guideline-num" aria-hidden="true">一</span>
+              <div>
+                <h3>Write what happened</h3>
+                <p>
+                  Describe your experience as accurately as memory allows.
+                  Include sensory detail — sound, smell, temperature, texture.
+                  What you saw, heard, or felt matters more than your
+                  interpretation of it.
+                </p>
+              </div>
+            </li>
+            <li class="guideline-item" data-reveal>
+              <span class="guideline-num" aria-hidden="true">二</span>
+              <div>
+                <h3>Do not embellish</h3>
+                <p>
+                  The real is always stranger than fiction. Do not add details
+                  that did not occur. The archive's value depends entirely on
+                  honesty. Fabricated accounts will be removed.
+                </p>
+              </div>
+            </li>
+            <li class="guideline-item" data-reveal>
+              <span class="guideline-num" aria-hidden="true">三</span>
+              <div>
+                <h3>Include a real location</h3>
+                <p>
+                  Specific locations ground testimonies in the world and allow
+                  future researchers to cross-reference accounts. City and
+                  country are sufficient; a precise address is never required.
+                </p>
+              </div>
+            </li>
+            <li class="guideline-item" data-reveal>
+              <span class="guideline-num" aria-hidden="true">四</span>
+              <div>
+                <h3>Identify yourself</h3>
+                <p>
+                  A name — real or pseudonymous — gives your account weight.
+                  Anonymous submissions are accepted but carry less documentary
+                  value. You may use a traditional name, a family name, or an
+                  alias.
+                </p>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- TRADITION -->
+        <section
+          class="tradition-section"
+          data-reveal
+          aria-labelledby="tradition-heading"
+        >
+          <div class="section-divider" aria-hidden="true"><span>傳</span></div>
+          <h2 id="tradition-heading">A Living Tradition</h2>
+          <p
+            style="
+              color: rgba(232, 217, 184, 0.55);
+              max-width: 600px;
+              margin-bottom: 0.5rem;
+              font-style: italic;
+            "
+          >
+            This archive stands in a long tradition of documenting the unseen.
+          </p>
+          <div class="tradition-grid">
+            <div class="tradition-card">
+              <span class="tradition-glyph">搜</span>
+              <h3>Soushen Ji (搜神記)</h3>
+              <p>
+                The 4th century Chinese classic — "In Search of the
+                Supernatural" — compiled over 400 accounts of gods, demons, and
+                impossible events. Our archive continues that work.
+              </p>
+            </div>
+            <div class="tradition-card">
+              <span class="tradition-glyph">聊</span>
+              <h3>Strange Tales (聊齋誌異)</h3>
+              <p>
+                Pu Songling's 17th-century collection of 500 ghost stories drew
+                from oral testimonies across China. He called his study "the
+                madness of collecting oddities." We understand.
+              </p>
+            </div>
+            <div class="tradition-card">
+              <span class="tradition-glyph">陰</span>
+              <h3>Yin and Yang</h3>
+              <p>
+                Chinese cosmology holds that yin and yang are not opposites but
+                neighbours. The world of the living and the world of the dead
+                share a border. Encounters happen at that border.
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-inner">
+        <span class="footer-cjk">鬼語檔案</span>
+        <p>
+          Haunted Whispers Archive · All accounts are submitted by users and
+          presented as received.
+        </p>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="encounters.html">Encounters</a>
+          <a href="submit.html">Submit</a>
+          <a href="about.html">About</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="js/backend.js"></script>
+    <script src="js/dom.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

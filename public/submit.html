@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Submit an Encounter — Haunted Whispers</title>
+    <meta
+      name="description"
+      content="Record your horror encounter for the archive. Include date, location, and your full account."
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .submit-layout {
+        padding: 2rem 0 6rem;
+      }
+      .submit-warning {
+        background: rgba(139, 26, 26, 0.12);
+        border: 1px solid rgba(139, 26, 26, 0.3);
+        border-radius: 4px;
+        padding: 1rem 1.4rem;
+        font-size: 0.88rem;
+        color: rgba(232, 217, 184, 0.6);
+        margin-bottom: 2rem;
+        font-style: italic;
+        max-width: 720px;
+        margin: 0 auto 2rem;
+      }
+      .submit-warning strong {
+        color: var(--red);
+        font-style: normal;
+        font-family: "Cinzel", serif;
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+      .field-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      @media (max-width: 600px) {
+        .field-row {
+          grid-template-columns: 1fr;
+        }
+      }
+      .required-note {
+        font-size: 0.78rem;
+        color: rgba(232, 217, 184, 0.3);
+        text-align: right;
+        margin-bottom: 1.5rem;
+      }
+      .required-note span {
+        color: var(--red);
+      }
+    </style>
+  </head>
+  <body data-page="submit">
+    <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+    <div class="cursor-glow" aria-hidden="true"></div>
+
+    <!-- NAV -->
+    <nav class="site-nav" role="navigation" aria-label="Main navigation">
+      <div class="nav-inner">
+        <a
+          href="index.html"
+          class="nav-brand"
+          aria-label="Haunted Whispers home"
+        >
+          <span class="nav-brand-zh">鬼語</span>
+          <div class="nav-divider" aria-hidden="true"></div>
+          <span class="nav-brand-en">Haunted Whispers</span>
+        </a>
+        <ul class="nav-links" id="nav-links" role="list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="encounters.html" class="nav-link">Encounters</a></li>
+          <li><a href="submit.html" class="nav-link">Submit</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+        </ul>
+        <a href="encounters.html" class="btn nav-cta">Browse Archive</a>
+        <button
+          class="nav-toggle"
+          aria-controls="nav-links"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <main>
+      <header class="page-hero">
+        <div class="page-wrap">
+          <span class="page-hero-zh">述說你的遭遇</span>
+          <h1 class="page-hero-title">Record Your Encounter</h1>
+          <p class="page-hero-subtitle">
+            The archive preserves every testimony. Speak what happened. Let it
+            be known.
+          </p>
+        </div>
+      </header>
+
+      <div class="page-wrap submit-layout">
+        <p class="submit-warning">
+          <strong>Archive Notice</strong> — Submit only genuine personal
+          accounts. All testimonies are published as received. Do not embellish;
+          the truth is always stranger.
+        </p>
+
+        <!-- Status box (shown after submit) -->
+        <div
+          id="submit-status"
+          class="form-status"
+          hidden
+          role="alert"
+          aria-live="assertive"
+        ></div>
+
+        <div class="form-card" data-reveal>
+          <p class="required-note">Fields marked <span>*</span> are required</p>
+
+          <form id="submit-form" novalidate aria-label="Submit encounter form">
+            <!-- ENCOUNTER DETAILS -->
+            <h2 class="form-section-title">The Encounter</h2>
+
+            <div class="field-wrap">
+              <label class="field-label" for="title">
+                Encounter Title <span aria-hidden="true">*</span>
+              </label>
+              <input
+                id="title"
+                name="title"
+                type="text"
+                class="field-input"
+                placeholder="e.g. The Woman in the Red Qipao"
+                maxlength="120"
+                required
+                aria-required="true"
+              />
+            </div>
+
+            <div class="field-row">
+              <div class="field-wrap">
+                <label class="field-label" for="date">
+                  Date of Encounter <span aria-hidden="true">*</span>
+                </label>
+                <input
+                  id="date"
+                  name="date"
+                  type="date"
+                  class="field-input"
+                  required
+                  aria-required="true"
+                />
+              </div>
+
+              <div class="field-wrap">
+                <label class="field-label" for="category">
+                  Category <span aria-hidden="true">*</span>
+                </label>
+                <select
+                  id="category"
+                  name="category"
+                  class="field-select"
+                  required
+                  aria-required="true"
+                >
+                  <option value="">— Select a category —</option>
+                  <option value="apparition">Apparition</option>
+                  <option value="paranormal">Paranormal</option>
+                  <option value="creature">Creature</option>
+                  <option value="sound">Sounds / Audio</option>
+                  <option value="lost">Lost / Displaced</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field-wrap">
+              <label class="field-label" for="location">
+                Location <span aria-hidden="true">*</span>
+              </label>
+              <input
+                id="location"
+                name="location"
+                type="text"
+                class="field-input"
+                placeholder="City, Country — be as specific as you are comfortable with"
+                maxlength="160"
+                required
+                aria-required="true"
+              />
+            </div>
+
+            <!-- ACCOUNT -->
+            <h2 class="form-section-title">Your Account</h2>
+
+            <div class="field-wrap">
+              <label class="field-label" for="details">
+                Full Account <span aria-hidden="true">*</span>
+              </label>
+              <textarea
+                id="details"
+                name="details"
+                class="field-textarea"
+                placeholder="Describe exactly what happened. Include sensory details — what you saw, heard, smelled, felt. Do not omit what seems impossible."
+                maxlength="2000"
+                required
+                aria-required="true"
+                aria-describedby="details-hint"
+              ></textarea>
+              <div class="field-hint" id="details-hint">
+                <span>Minimum 30 characters. Write as much as you need.</span>
+                <span id="details-count" aria-live="polite">0 / 2000</span>
+              </div>
+            </div>
+
+            <!-- SUBMITTER -->
+            <h2 class="form-section-title">Your Identity</h2>
+
+            <div class="field-wrap">
+              <label class="field-label" for="submitter">
+                Your Name <span aria-hidden="true">*</span>
+              </label>
+              <input
+                id="submitter"
+                name="submitter"
+                type="text"
+                class="field-input"
+                placeholder="Name or pseudonym — this will appear on your account"
+                maxlength="80"
+                required
+                aria-required="true"
+              />
+            </div>
+
+            <div class="form-submit-row">
+              <button
+                id="submit-btn"
+                type="submit"
+                class="btn btn-primary btn-submit"
+              >
+                Inscribe Your Encounter
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-inner">
+        <span class="footer-cjk">鬼語檔案</span>
+        <p>
+          Haunted Whispers Archive · All accounts are submitted by users and
+          presented as received.
+        </p>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="encounters.html">Encounters</a>
+          <a href="submit.html">Submit</a>
+          <a href="about.html">About</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="js/backend.js"></script>
+    <script src="js/dom.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

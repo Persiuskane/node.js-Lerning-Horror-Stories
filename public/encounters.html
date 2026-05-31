@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Encounters — Haunted Whispers</title>
+    <meta
+      name="description"
+      content="Browse the full archive of horror encounters. Filter by category, location, or search for specific testimonies."
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
+      .encounters-layout {
+        padding: 2rem 0 6rem;
+      }
+
+      /* Detail pane */
+      #detail-pane {
+        padding: 2rem 0 5rem;
+      }
+
+      /* Sidebar decoration */
+      .enc-sidebar {
+        position: fixed;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        writing-mode: vertical-rl;
+        font-family: "Noto Serif SC", serif;
+        font-size: 0.75rem;
+        letter-spacing: 0.3em;
+        color: rgba(139, 26, 26, 0.2);
+        padding: 1rem;
+        pointer-events: none;
+        user-select: none;
+      }
+    </style>
+  </head>
+  <body data-page="encounters">
+    <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+    <div class="cursor-glow" aria-hidden="true"></div>
+
+    <!-- NAV -->
+    <nav class="site-nav" role="navigation" aria-label="Main navigation">
+      <div class="nav-inner">
+        <a
+          href="index.html"
+          class="nav-brand"
+          aria-label="Haunted Whispers home"
+        >
+          <span class="nav-brand-zh">鬼語</span>
+          <div class="nav-divider" aria-hidden="true"></div>
+          <span class="nav-brand-en">Haunted Whispers</span>
+        </a>
+        <ul class="nav-links" id="nav-links" role="list">
+          <li><a href="index.html" class="nav-link">Home</a></li>
+          <li><a href="encounters.html" class="nav-link">Encounters</a></li>
+          <li><a href="submit.html" class="nav-link">Submit</a></li>
+          <li><a href="about.html" class="nav-link">About</a></li>
+        </ul>
+        <a href="submit.html" class="btn nav-cta">Share Your Story</a>
+        <button
+          class="nav-toggle"
+          aria-controls="nav-links"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        >
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="enc-sidebar" aria-hidden="true">
+      鬼語檔案庫 · Archive of Whispers · 陰陽錄
+    </div>
+
+    <main>
+      <!-- LIST PANE (shown when no ?id= param) -->
+      <div id="list-pane">
+        <header class="page-hero">
+          <div class="page-wrap">
+            <span class="page-hero-zh">鬼語檔案庫</span>
+            <h1 class="page-hero-title">The Archive</h1>
+            <p class="page-hero-subtitle">
+              Every encounter recorded here was witnessed. Filter the
+              testimonies below.
+            </p>
+          </div>
+        </header>
+
+        <div class="page-wrap encounters-layout">
+          <!-- FILTER BAR -->
+          <form
+            id="filter-form"
+            class="filter-bar"
+            role="search"
+            aria-label="Filter encounters"
+          >
+            <div class="filter-group">
+              <label for="filter-search" class="filter-label">Search</label>
+              <input
+                id="filter-search"
+                type="search"
+                class="filter-input"
+                placeholder="Title, name, keywords…"
+                autocomplete="off"
+                aria-label="Search encounters"
+              />
+            </div>
+
+            <div class="filter-group">
+              <label for="filter-category" class="filter-label">Category</label>
+              <select
+                id="filter-category"
+                class="filter-select"
+                aria-label="Filter by category"
+              >
+                <option value="all">All Categories</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filter-location" class="filter-label">Location</label>
+              <input
+                id="filter-location"
+                type="text"
+                class="filter-input"
+                placeholder="e.g. Shanghai, Hong Kong…"
+                autocomplete="off"
+                aria-label="Filter by location"
+              />
+            </div>
+
+            <div class="filter-actions">
+              <button type="submit" class="btn btn-primary">Filter</button>
+              <button
+                type="button"
+                id="filter-reset"
+                class="btn btn-ghost"
+                aria-label="Reset all filters"
+              >
+                Reset
+              </button>
+            </div>
+          </form>
+
+          <p
+            class="result-count"
+            id="result-count"
+            role="status"
+            aria-live="polite"
+          ></p>
+
+          <div
+            id="encounters-grid"
+            class="card-grid"
+            role="list"
+            aria-label="Encounter cards"
+            aria-live="polite"
+            aria-busy="true"
+          ></div>
+        </div>
+      </div>
+
+      <!-- DETAIL PANE (shown when ?id= param is present) -->
+      <div
+        id="detail-pane"
+        class="page-wrap"
+        hidden
+        aria-live="polite"
+        aria-busy="true"
+      ></div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="footer-inner">
+        <span class="footer-cjk">鬼語檔案</span>
+        <p>
+          Haunted Whispers Archive · All accounts are submitted by users and
+          presented as received.
+        </p>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="encounters.html">Encounters</a>
+          <a href="submit.html">Submit</a>
+          <a href="about.html">About</a>
+        </nav>
+      </div>
+    </footer>
+
+    <script src="js/backend.js"></script>
+    <script src="js/dom.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

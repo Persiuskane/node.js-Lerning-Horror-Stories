@@ -1324,3 +1324,141 @@ footer {
 }
 
 .toast.show { transform: translateX(0); }
+
+/* ========================
+   ABOUT PAGE
+======================== */
+.about-page {
+  min-height: calc(100vh - 72px);
+  padding: 5rem 2rem 4rem;
+}
+
+.about-inner {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.about-manifesto {
+  margin: 3rem 0;
+  padding: 2.5rem;
+  background: rgba(10,8,6,0.6);
+  border: 1px solid rgba(139,0,0,0.15);
+  border-left: 3px solid var(--blood);
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--parchment-dark);
+  line-height: 2;
+}
+
+.about-pillars {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+  margin: 2.5rem 0;
+}
+
+.about-pillar {
+  padding: 2rem 1.5rem;
+  background: rgba(10,8,6,0.5);
+  border: 1px solid rgba(139,0,0,0.12);
+  text-align: center;
+  transition: var(--transition);
+}
+
+.about-pillar:hover {
+  border-color: rgba(139,0,0,0.4);
+  transform: translateY(-4px);
+}
+
+.pillar-glyph {
+  font-family: var(--font-chinese);
+  font-size: 3rem;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 0.8rem;
+  text-shadow: 0 0 20px rgba(201,168,76,0.3);
+}
+
+.pillar-title {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--parchment);
+  margin-bottom: 0.8rem;
+}
+
+.pillar-text {
+  font-size: 0.9rem;
+  color: var(--parchment-dark);
+  opacity: 0.7;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+.about-traditions {
+  margin: 2.5rem 0;
+}
+
+.tradition-row {
+  display: flex;
+  gap: 2rem;
+  padding: 1.5rem 0;
+  border-bottom: 1px solid rgba(139,0,0,0.08);
+  align-items: flex-start;
+}
+
+.tradition-row:last-child { border-bottom: none; }
+
+.tradition-icon {
+  font-size: 1.8rem;
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+
+.tradition-name {
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--blood-bright);
+  margin-bottom: 0.3rem;
+}
+
+.tradition-desc {
+  font-size: 0.95rem;
+  color: var(--parchment-dark);
+  opacity: 0.75;
+  line-height: 1.7;
+}
+
+.about-cta {
+  text-align: center;
+  margin-top: 4rem;
+  padding: 3rem;
+  background: radial-gradient(ellipse at center, rgba(139,0,0,0.08), transparent 70%);
+  border: 1px solid rgba(139,0,0,0.1);
+}
+
+.about-cta-cn {
+  font-family: var(--font-chinese);
+  font-size: 1rem;
+  letter-spacing: 10px;
+  color: var(--gold-dim);
+  display: block;
+  margin-bottom: 1.5rem;
+  opacity: 0.6;
+}
+
+.about-cta p {
+  color: var(--parchment-dark);
+  font-style: italic;
+  max-width: 400px;
+  margin: 0 auto 2rem;
+  opacity: 0.8;
+}
+
+@media (max-width: 768px) {
+  .tradition-row { flex-direction: column; gap: 0.8rem; }
+  .about-pillar { padding: 1.5rem 1rem; }
+}
