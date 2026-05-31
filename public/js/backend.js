@@ -97,10 +97,12 @@ function _delay(ms = 350) {
  * @returns {Promise<Array>}
  */
 async function fetchEncounters(filters = {}) {
-  await _delay();
+  // await _delay();
 
   // TODO: replace with → fetch('/api/encounters?' + new URLSearchParams(filters))
-  let results = [...MOCK_ENCOUNTERS];
+  // let results = [...MOCK_ENCOUNTERS];
+  const data = await fetch("/api/encounters?" + new URLSearchParams(filters));
+  let results = await data.json();
 
   if (filters.category && filters.category !== "all") {
     results = results.filter((e) => e.category === filters.category);
@@ -117,7 +119,7 @@ async function fetchEncounters(filters = {}) {
       (e) =>
         e.title.toLowerCase().includes(term) ||
         e.details.toLowerCase().includes(term) ||
-        e.submitter.toLowerCase().includes(term)
+        e.submitter.toLowerCase().includes(term),
     );
   }
 
@@ -130,10 +132,12 @@ async function fetchEncounters(filters = {}) {
  * @returns {Promise<Object|null>}
  */
 async function fetchEncounterById(id) {
-  await _delay(200);
+  // await _delay(200);
 
   // TODO: replace with → fetch(`/api/encounters/${id}`)
-  const encounter = MOCK_ENCOUNTERS.find((e) => e.id === id) || null;
+  // const encounter = MOCK_ENCOUNTERS.find((e) => e.id === id) || null;
+  const encounter =
+    (await (await fetch(`/api/encounters?id=${id}`)).json()) || null;
   return encounter;
 }
 
@@ -142,10 +146,11 @@ async function fetchEncounterById(id) {
  * @returns {Promise<Array>}
  */
 async function fetchFeaturedEncounters() {
-  await _delay(250);
+  // await _delay(250);
 
   // TODO: replace with → fetch('/api/encounters?featured=true')
-  return MOCK_ENCOUNTERS.filter((e) => e.featured);
+  // return MOCK_ENCOUNTERS.filter((e) => e.featured);
+  return await (await fetch("/api/encounters?featured=true")).json();
 }
 
 /**
@@ -160,7 +165,14 @@ async function submitEncounter(payload) {
   // fetch('/api/encounters', { method: 'POST', body: JSON.stringify(payload), ... })
 
   // Basic validation
-  const required = ["title", "date", "location", "category", "details", "submitter"];
+  const required = [
+    "title",
+    "date",
+    "location",
+    "category",
+    "details",
+    "submitter",
+  ];
   for (const field of required) {
     if (!payload[field] || String(payload[field]).trim() === "") {
       return {
@@ -174,17 +186,31 @@ async function submitEncounter(payload) {
   const newId = "enc-" + Date.now();
 
   // In mock mode we push to the in-memory array so it appears on the encounters page
-  MOCK_ENCOUNTERS.unshift({
-    id: newId,
-    ...payload,
-    featured: false,
-  });
+  // MOCK_ENCOUNTERS.unshift({
+  //   id: newId,
+  //   ...payload,
+  //   featured: false,
+  // });
 
-  return {
-    success: true,
-    id: newId,
-    message: "Your encounter has been recorded in the archives.",
-  };
+  try {
+    await fetch("/api/encounters", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    // console.log(payload);
+    return {
+      success: true,
+      id: newId,
+      message: "Your encounter has been recorded in the archives.",
+    };
+  } catch (error) {
+    return {
+      success: false,
+      id: null,
+      message: `You Have Failed! ${error}`,
+    };
+  }
 }
 
 /**
@@ -192,9 +218,11 @@ async function submitEncounter(payload) {
  * @returns {Promise<Array<string>>}
  */
 async function fetchCategories() {
-  await _delay(100);
+  // await _delay(100);
   // TODO: replace with → fetch('/api/categories')
-  const cats = [...new Set(MOCK_ENCOUNTERS.map((e) => e.category))];
+  // const cats = [...new Set(MOCK_ENCOUNTERS.map((e) => e.category))];
+  const catsResponse = await fetch("/api/categories");
+  const cats = await catsResponse.json();
   return cats;
 }
 

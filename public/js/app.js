@@ -49,7 +49,7 @@ async function initHome() {
       .map((ch) =>
         ch === " "
           ? " "
-          : `<span class="char" style="animation-delay:${Math.random() * 1.2}s">${ch}</span>`
+          : `<span class="char" style="animation-delay:${Math.random() * 1.2}s">${ch}</span>`,
       )
       .join("");
   }
@@ -83,7 +83,10 @@ async function initEncounters() {
         DOM.renderEncounterDetail(detailPane, enc);
         document.title = enc.title + " — Haunted Whispers";
       } else {
-        DOM.showError(detailPane, "This encounter could not be found. Perhaps it never existed.");
+        DOM.showError(
+          detailPane,
+          "This encounter could not be found. Perhaps it never existed.",
+        );
       }
     } catch (err) {
       DOM.showError(detailPane, "The record is beyond reach.");
@@ -96,7 +99,9 @@ async function initEncounters() {
   try {
     const cats = await API.fetchCategories();
     DOM.populateCategoryFilter(categorySelect, cats);
-  } catch (_) {/* non-critical */}
+  } catch (_) {
+    /* non-critical */
+  }
 
   // ── Load encounters ────────────────────────────────────────────────────────
   async function loadEncounters() {
@@ -197,9 +202,11 @@ function initSubmit() {
     if (!values.title) errors.title = "A title is required.";
     if (!values.date) errors.date = "Please provide a date.";
     if (!values.location) errors.location = "Location cannot be empty.";
-    if (!values.category || values.category === "") errors.category = "Select a category.";
+    if (!values.category || values.category === "")
+      errors.category = "Select a category.";
     if (!values.details || values.details.length < 30)
-      errors.details = "Please describe your encounter (at least 30 characters).";
+      errors.details =
+        "Please describe your encounter (at least 30 characters).";
     if (!values.submitter) errors.submitter = "Your name is required.";
     return errors;
   }
@@ -208,7 +215,9 @@ function initSubmit() {
     e.preventDefault();
 
     // Clear previous errors
-    DOM.qsAll(".field-error", form).forEach((el) => el.classList.remove("field-error"));
+    DOM.qsAll(".field-error", form).forEach((el) =>
+      el.classList.remove("field-error"),
+    );
     DOM.qsAll(".field-error-msg", form).forEach((el) => el.remove());
     if (statusBox) statusBox.setAttribute("hidden", "");
 
@@ -219,7 +228,8 @@ function initSubmit() {
       DOM.showFormErrors(form, errors);
       // Scroll to first error
       const firstError = DOM.qs(".field-error", form);
-      if (firstError) firstError.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (firstError)
+        firstError.scrollIntoView({ behavior: "smooth", block: "center" });
       return;
     }
 
@@ -236,12 +246,17 @@ function initSubmit() {
         DOM.showFormStatus(statusBox, "success", "✦ " + result.message);
         DOM.resetForm(form);
         // Scroll to the status message
-        if (statusBox) statusBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        if (statusBox)
+          statusBox.scrollIntoView({ behavior: "smooth", block: "center" });
       } else {
         DOM.showFormStatus(statusBox, "error", result.message);
       }
     } catch (err) {
-      DOM.showFormStatus(statusBox, "error", "The submission ritual failed. Please try again.");
+      DOM.showFormStatus(
+        statusBox,
+        "error",
+        "The submission ritual failed. Please try again.",
+      );
       console.error(err);
     } finally {
       if (submitBtn) {
@@ -285,11 +300,11 @@ function init404() {
 // ─── ROUTER ──────────────────────────────────────────────────────────────────
 
 const PAGE_INITS = {
-  home:       initHome,
+  home: initHome,
   encounters: initEncounters,
-  submit:     initSubmit,
-  about:      initAbout,
-  "404":      init404,
+  submit: initSubmit,
+  about: initAbout,
+  404: init404,
 };
 
 document.addEventListener("DOMContentLoaded", () => {

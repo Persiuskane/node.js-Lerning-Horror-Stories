@@ -48,11 +48,11 @@ function truncate(text, maxChars = 180) {
 
 /** Category → human-readable label + colour class. */
 const CATEGORY_META = {
-  apparition: { label: "Apparition",  cls: "cat-apparition" },
-  paranormal: { label: "Paranormal",  cls: "cat-paranormal" },
-  creature:   { label: "Creature",    cls: "cat-creature"   },
-  sound:      { label: "Sounds",      cls: "cat-sound"      },
-  lost:       { label: "Lost",        cls: "cat-lost"       },
+  apparition: { label: "Apparition", cls: "cat-apparition" },
+  paranormal: { label: "Paranormal", cls: "cat-paranormal" },
+  creature: { label: "Creature", cls: "cat-creature" },
+  sound: { label: "Sounds", cls: "cat-sound" },
+  lost: { label: "Lost", cls: "cat-lost" },
 };
 
 function getCategoryMeta(cat) {
@@ -126,7 +126,10 @@ function showEmpty(container, message = "No encounters found.") {
  */
 function buildEncounterCard(encounter, compact = false) {
   const meta = getCategoryMeta(encounter.category);
-  const card = createElement("article", compact ? ["card", "card-compact"] : ["card"]);
+  const card = createElement(
+    "article",
+    compact ? ["card", "card-compact"] : ["card"],
+  );
   card.dataset.id = encounter.id;
 
   card.innerHTML = `
@@ -173,7 +176,10 @@ function renderEncounterCards(container, encounters, compact = false) {
   container.innerHTML = "";
 
   if (!encounters || encounters.length === 0) {
-    showEmpty(container, "No whispers match your query… perhaps they do not wish to be found.");
+    showEmpty(
+      container,
+      "No whispers match your query… perhaps they do not wish to be found.",
+    );
     return;
   }
 
@@ -329,7 +335,7 @@ function initScrollReveal() {
         }
       });
     },
-    { threshold: 0.12 }
+    { threshold: 0.12 },
   );
   els.forEach((el) => observer.observe(el));
 }

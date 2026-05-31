@@ -1,13 +1,13 @@
 import path from "node:path";
-import fs from "fs/promises";
+import fs from "node:fs/promises";
 import { sendResponce } from "./sendResponce.js";
 import { getContentType } from "./getContentType.js";
 
-export async function serveStatic(res, req, baseDir) {
+export async function serveStatic(res, req, baseDir, urlObj) {
   const publicDir = path.join(baseDir, "public");
   const filePath = path.join(
     publicDir,
-    req.url === "/" ? "index.html" : req.url,
+    req.url === "/" ? "index.html" : urlObj.pathname,
   );
 
   try {
